@@ -44,14 +44,16 @@ function PipelineStageRow({ stage, widthPercent, index }: StageRowProps) {
   const isLight = stage.stage === 'Negotiation' || stage.stage === 'Closed Won';
 
   return (
-    <motion.div variants={pipelineInner.row} className="w-full h-[29.99px] relative">
-      <div className="absolute left-0 top-[6px] w-[88px] h-[17.99px]">
-        <span className="block text-[12px] leading-[18px] font-medium text-[#3D4A65] text-right">{stage.stage}</span>
+    <motion.div variants={pipelineInner.row} className="relative h-[29.99px] w-full">
+      <div className="absolute left-0 top-[6px] h-[17.99px] w-[72px] lg:w-[88px]">
+        <span className="block text-right text-[11px] font-medium leading-[16px] text-[#3D4A65] lg:text-[12px] lg:leading-[18px]">
+          {stage.stage}
+        </span>
       </div>
 
-      <div className="absolute left-[100px] right-0 top-0 h-[30px] rounded-[8px] bg-[var(--card-bg-section)] overflow-hidden">
+      <div className="absolute left-[80px] right-0 top-0 h-[30px] rounded-[8px] bg-[var(--card-bg-section)] overflow-hidden lg:left-[100px]">
         <motion.div
-          className={`h-[29.99px] min-w-[70px] max-w-full rounded-[8px] flex items-center pl-[3px] ${colorClass}`}
+          className={`flex h-[29.99px] min-w-[56px] max-w-full items-center rounded-[8px] pl-0.5 lg:min-w-[70px] lg:pl-[3px] ${colorClass}`}
           initial={prefersReduced ? { width: `${widthPercent}%` } : { width: '0%' }}
           animate={{ width: `${widthPercent}%` }}
           transition={{
@@ -84,7 +86,7 @@ export function PipelineSummary({ data }: PipelineSummaryProps) {
   const maxValue = Math.max(...data.stages.map((s) => s.value));
 
   return (
-    <div className="w-full h-[374px] rounded-[12px] bg-[var(--bg-default)] shadow-[inset_1px_0px_0px_rgba(0,0,0,0.03),inset_-1px_0px_0px_rgba(0,0,0,0.03),inset_0px_-1px_0px_rgba(0,0,0,0.07),inset_0px_1px_0px_rgba(204,204,204,0.4)] p-[20px] flex flex-col gap-[26px]">
+    <div className="flex h-[374px] w-full flex-col gap-5 rounded-[12px] bg-[var(--bg-default)] p-3 shadow-[inset_1px_0px_0px_rgba(0,0,0,0.03),inset_-1px_0px_0px_rgba(0,0,0,0.03),inset_0px_-1px_0px_rgba(0,0,0,0.07),inset_0px_1px_0px_rgba(204,204,204,0.4)] lg:gap-[26px] lg:p-[20px]">
       <div className="w-full flex flex-col gap-[4px]">
         <div className="w-full h-[21px] flex items-center justify-between">
           <h3
@@ -109,7 +111,7 @@ export function PipelineSummary({ data }: PipelineSummaryProps) {
       </div>
 
       <motion.div
-        className="w-full flex flex-col gap-[15px]"
+        className="flex w-full flex-col gap-3 lg:gap-[15px]"
         variants={pipelineInner.rows}
         initial="hidden"
         animate="visible"
