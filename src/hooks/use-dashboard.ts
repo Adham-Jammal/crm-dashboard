@@ -21,11 +21,15 @@ export function useDashboard() {
   const setTasks = useSetAtom(tasksAtom);
 
   const fetchIdRef = useRef(0);
+  const dataRef = useRef(data);
+  dataRef.current = data;
 
   const fetchData = useCallback(
-    async (currentPeriod: Period) => {
+    async (currentPeriod: Period, soft = false) => {
       const fetchId = ++fetchIdRef.current;
-      setIsLoading(true);
+      if (!soft) {
+        setIsLoading(true);
+      }
       setError(null);
 
       try {
@@ -75,11 +79,12 @@ export function useDashboard() {
   );
 
   const refetch = useCallback(() => {
-    fetchData(period);
+    void fetchData(period, false);
   }, [fetchData, period]);
 
   useEffect(() => {
-    fetchData(period);
+    const soft = dataRef.current != null;
+    void fetchData(period, soft);
   }, [period, fetchData]);
 
   return {

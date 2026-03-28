@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { ProfileSidebar } from './profile-sidebar';
@@ -52,15 +52,6 @@ export function Sidebar() {
           isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         )}
       >
-        <button
-          type="button"
-          className="lg:hidden absolute top-4 right-4 z-10 p-1 rounded hover:bg-[var(--bg-subtle)]"
-          onClick={() => setIsMobileOpen(false)}
-          aria-label="Close menu"
-        >
-          <X className="h-5 w-5 text-[var(--content-muted)]" />
-        </button>
-
         <ProfileSidebar profileRef={profileRef} isProfileOpen={isProfileOpen} onToggle={() => setIsProfileOpen((prev) => !prev)} />
         <SidebarSearch />
         <SidebarNavItems pathname={pathname} onCloseMobile={() => setIsMobileOpen(false)} />
