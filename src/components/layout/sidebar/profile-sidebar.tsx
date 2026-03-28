@@ -17,7 +17,7 @@ export function ProfileSidebar({ profileRef, isProfileOpen, onToggle }: ProfileS
       <button
         type="button"
         onClick={onToggle}
-        className="w-full flex items-center h-[72px] gap-2 pl-3 pr-3 pt-4 pb-3 hover:bg-[var(--bg-subtle)] transition-colors"
+        className="flex h-[72px] w-full cursor-default items-center gap-2 pl-3 pr-3 pt-4 pb-3 transition-colors hover:cursor-pointer hover:bg-[var(--bg-subtle)]"
       >
         <div className="relative shrink-0">
           <img
